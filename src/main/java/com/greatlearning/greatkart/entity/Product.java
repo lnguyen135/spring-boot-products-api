@@ -2,38 +2,25 @@ package com.greatlearning.greatkart.entity;
 
 import jakarta.persistence.*;
 @Entity
-//@Table(name="item")
 public class Product {
 
     @Id
-    @GeneratedValue
-
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    //@Column(name ="title")
+
     private String name;
-    private String price;
 
+    private Double price;
 
+    public Product() {}
 
-    public Product() {
-    }
-
-
-    public Product(Long id, String name, String price) {
+    public Product(Long id, String name, Double price) {
         this.id = id;
         this.name = name;
         this.price = price;
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getPrice() {
-        return price;
-    }
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public Double getPrice() { return price; }
 }
